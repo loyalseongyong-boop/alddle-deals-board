@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>알뜰딜 보드 — 우리동네 알뜰살림 할인·핫딜</title>
+  <meta name="description" content="당근 카페 '우리동네 알뜰살림' 절약꿀팁과 짝지은 생활용품 할인·핫딜 큐레이션. 단위당 가격과 한 줄 살림 메모까지.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 바로 가기</a>
+
+  <!-- 쿠팡파트너스 대가성 고지 (최종 승인 심사 필수) -->
+  <div class="notice-bar" role="note">
+    <div class="wrap notice-inner">
+      <span class="notice-tag">광고 고지</span>
+      <p>이 페이지는 <strong>쿠팡 파트너스 활동</strong>의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">🛒</span>
+        <span class="brand-text">
+          <strong>알뜰딜 보드</strong>
+          <span>우리동네 알뜰살림 × 할인 큐레이션</span>
+        </span>
+      </a>
+      <p class="header-meta">
+        <span class="meta-label">업데이트</span>
+        <span id="updatedAt">불러오는 중…</span>
+      </p>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <h1>살림에 바로 쓰는<br>할인·핫딜만 골랐어요</h1>
+        <p class="hero-sub">
+          당근 카페 <strong>‘우리동네 알뜰살림’</strong> 💰 절약꿀팁 글과 짝지은 생활용품입니다.
+          가격은 예시이며, 결제 전에 쿠팡에서 실제 가격을 꼭 확인하세요.
+        </p>
+
+        <div class="search-row">
+          <label class="field-label" for="search">상품 찾기</label>
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="search"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              placeholder="상품명·키워드 (예: 화장지, 결로, 세제)">
+            <button id="searchClear" class="search-clear" type="button" hidden>지우기</button>
+          </div>
+        </div>
+
+        <p id="dataNotice" class="data-notice" hidden></p>
+      </div>
+    </section>
+
+    <nav class="category-nav" aria-label="카테고리">
+      <div class="wrap">
+        <div class="chip-row" id="categoryTabs" role="group" aria-label="카테고리 선택">
+          <button type="button" class="tab is-active" data-category="전체" aria-pressed="true">전체</button>
+          <button type="button" class="tab" data-category="생필품" aria-pressed="false">생필품</button>
+          <button type="button" class="tab" data-category="주방·세탁" aria-pressed="false">주방·세탁</button>
+          <button type="button" class="tab" data-category="겨울대비" aria-pressed="false">겨울대비</button>
+          <button type="button" class="tab" data-category="식품·간식" aria-pressed="false">식품·간식</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="section themes-section" aria-labelledby="themesTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="themesTitle">이번 주 절약 테마</h2>
+          <p>카페 절약꿀팁 글과 함께 보면 좋아요. 테마를 누르면 관련 상품만 모아 보여드려요.</p>
+        </div>
+        <div class="theme-grid" id="themeGrid">
+          <!-- app.js 가 data/deals.json 의 themes 로 채웁니다 -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section deals-section" aria-labelledby="dealsTitle">
+      <div class="wrap">
+        <div class="section-head deals-head">
+          <div>
+            <h2 id="dealsTitle">오늘의 할인 상품</h2>
+            <p id="resultSummary" class="result-summary" aria-live="polite">상품을 불러오는 중…</p>
+          </div>
+          <div class="sort-box">
+            <label for="sort">정렬</label>
+            <select id="sort">
+              <option value="recommended" selected>추천순</option>
+              <option value="discount">할인율순</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-status" id="filterStatus" hidden>
+          <p id="filterStatusText"></p>
+          <button type="button" id="resetFilters" class="btn-reset">필터 초기화</button>
+        </div>
+
+        <div class="deal-grid" id="dealGrid"></div>
+
+        <div class="state-box" id="emptyState" hidden>
+          <p class="state-emoji" aria-hidden="true">🧺</p>
+          <p class="state-title">조건에 맞는 상품이 없어요</p>
+          <p class="state-desc">검색어를 짧게 바꾸거나 카테고리를 ‘전체’로 눌러 보세요.</p>
+          <button type="button" class="btn-reset" id="emptyReset">전체 상품 보기</button>
+        </div>
+
+        <div class="state-box" id="errorState" hidden>
+          <p class="state-emoji" aria-hidden="true">⚠️</p>
+          <p class="state-title">상품 목록을 불러오지 못했어요</p>
+          <p class="state-desc">잠시 뒤 새로고침 해 주세요. 계속 이러면 운영자에게 알려 주세요.</p>
+          <button type="button" class="btn-reset" id="retryLoad">다시 불러오기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how-section" aria-labelledby="howTitle">
+      <div class="wrap">
+        <div class="how-box">
+          <h2 id="howTitle">이 보드는 이렇게 만들어요</h2>
+          <ul class="how-list">
+            <li><strong>단가로 비교</strong> — 1롤당, 100ml당 가격을 같이 적어 두었어요. 싸 보여도 단가가 비싼 경우가 많아요.</li>
+            <li><strong>한 줄 살림 메모</strong> — 실제로 써 본 요령만 짧게 적었어요.</li>
+            <li><strong>가격은 바뀝니다</strong> — 핫딜은 하루 만에 끝나기도 해요. 결제 화면의 금액이 최종이에요.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <strong>알뜰딜 보드</strong>
+        <p>당근 카페 ‘우리동네 알뜰살림’ 멤버를 위한 할인·핫딜 큐레이션 보드입니다.</p>
+      </div>
+
+      <div class="footer-notice" role="note">
+        <strong>대가성 고지</strong>
+        <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡 판매 페이지 기준이며, 표시된 가격은 예시입니다.</p>
+      </div>
+
+      <div class="footer-meta">
+        <p>운영: 우리동네 알뜰살림 운영진 · 문의는 카페 댓글로 남겨 주세요.</p>
+        <p>데이터: <code>data/deals.json</code> · 구조 설명 <code>README.md</code></p>
+        <p class="copyright">© 2026 알뜰딜 보드</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
