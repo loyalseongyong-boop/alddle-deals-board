@@ -132,7 +132,7 @@
     const note = deal.image ? "" : '<span class="thumb-note">이미지 준비 중</span>';
     const img = deal.image
       ? '<img class="thumb-img" src="' + escapeHtml(deal.image) + '" alt="' +
-        escapeHtml(altText || "") + '" loading="lazy" decoding="async" onerror="this.remove()">'
+        escapeHtml(altText || "") + '" referrerpolicy="no-referrer" decoding="async" onerror="this.remove()">'
       : "";
     return (
       '<span class="thumb">' +
