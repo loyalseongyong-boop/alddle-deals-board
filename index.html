@@ -3,16 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>알뜰딜 보드 — 우리동네 알뜰살림 할인·핫딜</title>
-  <meta name="description" content="당근 카페 '우리동네 알뜰살림' 절약꿀팁과 짝지은 생활용품 할인·핫딜 큐레이션. 단위당 가격과 한 줄 살림 메모까지.">
+  <title>알뜰딜 보드 — 지금이 최저가인지 확인하는 생필품 가격 보드</title>
+  <meta name="description" content="당근 카페 '우리동네 알뜰살림'을 위한 생필품 가격 보드. 실제 쿠팡 가격과 단위당 단가, 가격 추적 상태와 한 줄 살림 메모까지 한눈에 확인하고 최저가 알림을 신청하세요.">
   <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="알뜰딜 보드 — 생필품 가격, 지금이 최저가인지 확인">
+  <meta property="og:description" content="휴지·세제·겨울용품을 단가와 가격 추적으로 비교하는 우리동네 알뜰살림 전용 가격 보드.">
+  <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%92%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
-  <!-- 쿠팡파트너스 대가성 고지 (최종 승인 심사 필수) -->
+  <!-- 쿠팡파트너스 대가성 고지 (최종 승인 심사 필수 · 최상단 고정) -->
   <div class="notice-bar" role="note">
     <div class="wrap notice-inner">
       <span class="notice-tag">광고 고지</span>
@@ -25,10 +28,17 @@
       <a class="brand" href="./">
         <span class="brand-mark" aria-hidden="true">🛒</span>
         <span class="brand-text">
-          <strong>알뜰딜 보드</strong>
-          <span>우리동네 알뜰살림 × 할인 큐레이션</span>
+          <strong>알뜰딜 <em>보드</em></strong>
+          <span>우리동네 알뜰살림 가격 추적</span>
         </span>
       </a>
+
+      <nav class="header-nav" aria-label="바로가기">
+        <a href="#dealsTitle">오늘의 할인</a>
+        <a href="#themesTitle">절약 테마</a>
+        <a href="#suggestBox">최저가 신청</a>
+      </nav>
+
       <p class="header-meta">
         <span class="meta-label">업데이트</span>
         <span id="updatedAt">불러오는 중…</span>
@@ -37,27 +47,46 @@
   </header>
 
   <main id="main">
+    <!-- 히어로: 요약 지표 + 인기 검색어 + 검색창 -->
     <section class="hero">
-      <div class="wrap">
-        <h1>살림에 바로 쓰는<br>할인·핫딜만 골랐어요</h1>
+      <div class="wrap hero-inner">
+        <p class="hero-eyebrow">당근 카페 ‘우리동네 알뜰살림’ × 쿠팡 최저가 추적</p>
+        <h1>생필품 가격, <span class="hero-em">지금이 최저가</span>인지 확인</h1>
         <p class="hero-sub">
-          당근 카페 <strong>‘우리동네 알뜰살림’</strong> 💰 절약꿀팁 글과 짝지은 생활용품입니다.
-          가격은 예시이며, 결제 전에 쿠팡에서 실제 가격을 꼭 확인하세요.
+          휴지·세제·겨울용품을 <strong>단위당 단가</strong>와 <strong>가격 추적 기록</strong>으로 비교해요.
+          가격은 쿠팡 판매 페이지 기준이며, 결제 화면의 금액이 최종입니다.
         </p>
 
-        <div class="search-row">
-          <label class="field-label" for="search">상품 찾기</label>
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">🔍</span>
-            <input
-              id="search"
-              type="search"
-              inputmode="search"
-              autocomplete="off"
-              placeholder="상품명·키워드 (예: 화장지, 결로, 세제)">
-            <button id="searchClear" class="search-clear" type="button" hidden>지우기</button>
-          </div>
+        <div class="keyword-row" id="keywordRow" aria-label="인기 검색어">
+          <!-- app.js 가 meta.hotKeywords 로 채웁니다 -->
         </div>
+
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <label class="sr-only" for="search">상품 찾기</label>
+          <input
+            id="search"
+            type="search"
+            inputmode="search"
+            autocomplete="off"
+            placeholder="상품명·키워드로 찾기 (예: 화장지, 세탁, 결로)">
+          <button id="searchClear" class="search-clear" type="button" hidden>지우기</button>
+        </div>
+
+        <ul class="stat-grid" aria-label="보드 요약 지표">
+          <li class="stat-card">
+            <strong id="statTracked">–</strong>
+            <span>추적 중인 생필품</span>
+          </li>
+          <li class="stat-card">
+            <strong id="statDeals" class="is-green">–</strong>
+            <span>지금 최저가·특가 상품</span>
+          </li>
+          <li class="stat-card">
+            <strong id="statDiscount" class="is-red">–</strong>
+            <span>평균 할인율 <small>(할인 상품 기준)</small></span>
+          </li>
+        </ul>
 
         <p id="dataNotice" class="data-notice" hidden></p>
       </div>
@@ -92,16 +121,19 @@
         <div class="section-head deals-head">
           <div>
             <h2 id="dealsTitle">오늘의 할인 상품</h2>
-            <p id="resultSummary" class="result-summary" aria-live="polite">상품을 불러오는 중…</p>
+            <p>카드를 누르면 가격 추이와 평소 가격 대비 비교를 볼 수 있어요.</p>
           </div>
           <div class="sort-box">
             <label for="sort">정렬</label>
             <select id="sort">
               <option value="recommended" selected>추천순</option>
               <option value="discount">할인율순</option>
+              <option value="price">낮은 가격순</option>
             </select>
           </div>
         </div>
+
+        <p id="resultSummary" class="result-summary" aria-live="polite">상품을 불러오는 중…</p>
 
         <div class="filter-status" id="filterStatus" hidden>
           <p id="filterStatusText"></p>
@@ -126,13 +158,45 @@
       </div>
     </section>
 
+    <!-- 최저가 알림 · 당근 카페 연동형 제안받기 -->
+    <section class="section" aria-labelledby="suggestTitle">
+      <div class="wrap">
+        <div class="suggest-box" id="suggestBox">
+          <div class="suggest-body">
+            <p class="suggest-eyebrow">최저가 알림 신청</p>
+            <h2 id="suggestTitle">원하는 생필품, 최저가 추적 신청하세요</h2>
+            <p class="suggest-desc">
+              우리 카페 멤버들이 자주 쓰는 휴지·세제·기저귀처럼 <strong>늘 사는 제품</strong>이 있다면
+              당근 카페에서 제안해 주세요. 최저가가 뜨면 <strong>보드와 카페 글로 바로</strong> 알려드려요.
+            </p>
+            <ol class="suggest-steps">
+              <li><span>1</span> 카페에 사고 싶은 제품을 남겨주세요</li>
+              <li><span>2</span> 보드가 그 제품의 가격을 추적해 등록해요</li>
+              <li><span>3</span> 최저가·특가가 뜨면 보드와 카페 글에 올려드려요</li>
+            </ol>
+            <a class="suggest-cta" id="suggestCta" href="https://cafe.daangn.com/yongdon-doeneun" target="_blank" rel="noopener noreferrer">
+              당근 카페에서 상품 제안하기 →
+            </a>
+            <p class="suggest-note">카페: 우리동네 알뜰살림 · 제안은 카페 글·댓글로 남겨 주세요.</p>
+          </div>
+          <div class="suggest-aside" aria-hidden="true">
+            <span class="suggest-bubble">🧻</span>
+            <span class="suggest-bubble">🧴</span>
+            <span class="suggest-bubble">❄️</span>
+            <span class="suggest-bubble">🧽</span>
+            <span class="suggest-bubble">🍊</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section how-section" aria-labelledby="howTitle">
       <div class="wrap">
         <div class="how-box">
           <h2 id="howTitle">이 보드는 이렇게 만들어요</h2>
           <ul class="how-list">
             <li><strong>단가로 비교</strong> — 1롤당, 100ml당 가격을 같이 적어 두었어요. 싸 보여도 단가가 비싼 경우가 많아요.</li>
-            <li><strong>한 줄 살림 메모</strong> — 실제로 써 본 요령만 짧게 적었어요.</li>
+            <li><strong>가격 추적</strong> — 확인한 날짜와 가격을 쌓아 두고, 그래프로 언제가 쌌는지 보여드려요. 기록이 1건뿐이면 그래프 대신 그 사실을 그대로 알려드려요.</li>
             <li><strong>가격은 바뀝니다</strong> — 핫딜은 하루 만에 끝나기도 해요. 결제 화면의 금액이 최종이에요.</li>
           </ul>
         </div>
@@ -144,12 +208,12 @@
     <div class="wrap footer-inner">
       <div class="footer-brand">
         <strong>알뜰딜 보드</strong>
-        <p>당근 카페 ‘우리동네 알뜰살림’ 멤버를 위한 할인·핫딜 큐레이션 보드입니다.</p>
+        <p>당근 카페 ‘우리동네 알뜰살림’ 멤버를 위한 생필품 가격 추적·최저가 보드입니다.</p>
       </div>
 
       <div class="footer-notice" role="note">
         <strong>대가성 고지</strong>
-        <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡 판매 페이지 기준이며, 표시된 가격은 예시입니다.</p>
+        <p>이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다. 상품 가격·재고는 쿠팡 판매 페이지 기준이며, 표시된 가격은 확인 시점의 가격입니다.</p>
       </div>
 
       <div class="footer-meta">
@@ -159,6 +223,13 @@
       </div>
     </div>
   </footer>
+
+  <!-- 상품 상세 모달 -->
+  <dialog class="modal" id="dealModal" aria-labelledby="dealModalTitle">
+    <div class="modal-panel" id="dealModalPanel">
+      <!-- app.js 가 채웁니다 -->
+    </div>
+  </dialog>
 
   <script src="app.js"></script>
 </body>

@@ -4,14 +4,39 @@
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
     "updatedAt": "2026-12-17",
     "dataStatus": "쿠팡파트너스 실링크 반영 (2026-12-17 기준)",
+    "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun",
+    "cafeName": "우리동네 알뜰살림",
+    "hotKeywords": [
+      "화장지",
+      "세탁",
+      "결로",
+      "수세미",
+      "뽁뽁이",
+      "대용량"
+    ],
     "notice": "이 페이지에는 쿠팡파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받는 링크가 포함되어 있습니다. 가격은 2026-12-17 확인 기준이며 쿠팡 판매가에 따라 실시간 변동될 수 있습니다."
   },
   "categories": [
-    { "id": "전체", "label": "전체" },
-    { "id": "생필품", "label": "생필품" },
-    { "id": "주방·세탁", "label": "주방·세탁" },
-    { "id": "겨울대비", "label": "겨울대비" },
-    { "id": "식품·간식", "label": "식품·간식" }
+    {
+      "id": "전체",
+      "label": "전체"
+    },
+    {
+      "id": "생필품",
+      "label": "생필품"
+    },
+    {
+      "id": "주방·세탁",
+      "label": "주방·세탁"
+    },
+    {
+      "id": "겨울대비",
+      "label": "겨울대비"
+    },
+    {
+      "id": "식품·간식",
+      "label": "식품·간식"
+    }
   ],
   "themes": [
     {
@@ -66,12 +91,23 @@
       "unitPrice": "1롤당 717원",
       "unitNote": "30롤 · 3겹 · 로켓배송",
       "memo": "리뷰 32만 건 넘는 스테디셀러예요. 도톰한 3겹이라 사용량이 덜해요.",
-      "tags": ["생필품", "대용량", "화장지"],
+      "tags": [
+        "생필품",
+        "대용량",
+        "화장지"
+      ],
       "emoji": "🧻",
       "recommended": 9,
       "badge": "베스트",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmvvD7zPw"
+      "coupangUrl": "https://link.coupang.com/a/jxmvvD7zPw",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 21500
+        }
+      ]
     },
     {
       "id": "d02",
@@ -83,12 +119,23 @@
       "unitPrice": "100ml당 249원",
       "unitNote": "7L · 로켓배송",
       "memo": "한 번에 7L라 리필 살 일이 없어요. 세탁량 많은 집 단가 방어용으로 좋아요.",
-      "tags": ["생필품", "대용량", "세탁"],
+      "tags": [
+        "생필품",
+        "대용량",
+        "세탁"
+      ],
       "emoji": "🧴",
       "recommended": 8,
       "badge": "특가",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmzAYxX9o"
+      "coupangUrl": "https://link.coupang.com/a/jxmzAYxX9o",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 17440
+        }
+      ]
     },
     {
       "id": "d03",
@@ -100,12 +147,23 @@
       "unitPrice": "1롤당 998원",
       "unitNote": "6롤 · 3겹 · 로켓배송",
       "memo": "리뷰 6.8만 건. 기름기 많은 요리할 때 한 장으로 넉넉해요.",
-      "tags": ["생필품", "주방", "키친타월"],
+      "tags": [
+        "생필품",
+        "주방",
+        "키친타월"
+      ],
       "emoji": "🧾",
       "recommended": 6,
       "badge": "",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmExsYzoi"
+      "coupangUrl": "https://link.coupang.com/a/jxmExsYzoi",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 5990
+        }
+      ]
     },
     {
       "id": "d04",
@@ -117,12 +175,23 @@
       "unitPrice": "1개당 730원",
       "unitNote": "10개입 · 로켓배송",
       "memo": "한 달에 하나씩 바꿔도 1년 가까이 써요. 냄새 나면 바로 교체하세요.",
-      "tags": ["주방·세탁", "주방", "수세미"],
+      "tags": [
+        "주방·세탁",
+        "주방",
+        "수세미"
+      ],
       "emoji": "🧽",
       "recommended": 7,
       "badge": "가성비",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmHgeauuy"
+      "coupangUrl": "https://link.coupang.com/a/jxmHgeauuy",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 7300
+        }
+      ]
     },
     {
       "id": "d05",
@@ -134,12 +203,23 @@
       "unitPrice": "100ml당 510원",
       "unitNote": "4.05L · 로켓배송",
       "memo": "실내 건조할 때 꿉꿉한 냄새를 잡아 줘요. 세제는 줄이고 헹굼을 한 번 더 하세요.",
-      "tags": ["주방·세탁", "세탁", "대용량"],
+      "tags": [
+        "주방·세탁",
+        "세탁",
+        "대용량"
+      ],
       "emoji": "🌸",
       "recommended": 5,
       "badge": "",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmI9dGqtw"
+      "coupangUrl": "https://link.coupang.com/a/jxmI9dGqtw",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 20670
+        }
+      ]
     },
     {
       "id": "d06",
@@ -151,12 +231,23 @@
       "unitPrice": "1장당 4,495원",
       "unitNote": "2개입 · 100×200cm · 로켓배송",
       "memo": "창틀 물기 닦고 붙이면 결로가 확 줄어요. 외풍 심한 창문에 좋아요.",
-      "tags": ["겨울대비", "결로", "난방비"],
+      "tags": [
+        "겨울대비",
+        "결로",
+        "난방비"
+      ],
       "emoji": "🪟",
       "recommended": 10,
       "badge": "겨울 필수",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmNtx0IUK"
+      "coupangUrl": "https://link.coupang.com/a/jxmNtx0IUK",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 8990
+        }
+      ]
     },
     {
       "id": "d07",
@@ -168,12 +259,22 @@
       "unitPrice": "1m당 278원",
       "unitNote": "18m · 로켓배송",
       "memo": "현관문·창문 틈에 붙이면 찬바람이 바로 덜해요. 붙이기 전에 물기부터 닦아 주세요.",
-      "tags": ["겨울대비", "난방비"],
+      "tags": [
+        "겨울대비",
+        "난방비"
+      ],
       "emoji": "🚪",
       "recommended": 8,
       "badge": "",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmSU9tHae"
+      "coupangUrl": "https://link.coupang.com/a/jxmSU9tHae",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 5000
+        }
+      ]
     },
     {
       "id": "d08",
@@ -185,12 +286,23 @@
       "unitPrice": "1개당 641원",
       "unitNote": "10개입 · 로켓배송",
       "memo": "겨울에도 옷장 곰팡이는 생겨요. 개당 600원대로 부담 없이 바꿔 주기 좋아요.",
-      "tags": ["겨울대비", "결로", "곰팡이"],
+      "tags": [
+        "겨울대비",
+        "결로",
+        "곰팡이"
+      ],
       "emoji": "💧",
       "recommended": 7,
       "badge": "가성비",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxmVhHBANo"
+      "coupangUrl": "https://link.coupang.com/a/jxmVhHBANo",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 6410
+        }
+      ]
     },
     {
       "id": "d09",
@@ -202,12 +314,23 @@
       "unitPrice": "100g당 466원",
       "unitNote": "1.5kg · 로켓프레시",
       "memo": "겨울 간식은 군고구마가 제일 남는 장사예요. 에어프라이어 180도 25분.",
-      "tags": ["식품·간식", "간식", "국산"],
+      "tags": [
+        "식품·간식",
+        "간식",
+        "국산"
+      ],
       "emoji": "🍠",
       "recommended": 6,
       "badge": "제철",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxm0e2tJUi"
+      "coupangUrl": "https://link.coupang.com/a/jxm0e2tJUi",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 6990
+        }
+      ]
     },
     {
       "id": "d10",
@@ -219,12 +342,23 @@
       "unitPrice": "1kg당 3,040원",
       "unitNote": "3kg · 대과 · 로켓프레시",
       "memo": "리뷰 9만 건 넘는 제철 감귤이에요. 받자마자 한 알씩 골라 두세요.",
-      "tags": ["식품·간식", "간식", "제철"],
+      "tags": [
+        "식품·간식",
+        "간식",
+        "제철"
+      ],
       "emoji": "🍊",
       "recommended": 5,
       "badge": "",
       "isExample": false,
-      "coupangUrl": "https://link.coupang.com/a/jxm2VMD0HA"
+      "coupangUrl": "https://link.coupang.com/a/jxm2VMD0HA",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-17",
+          "price": 9120
+        }
+      ]
     }
   ]
 }
