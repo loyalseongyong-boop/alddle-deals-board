@@ -107,7 +107,10 @@
           "date": "2026-12-17",
           "price": 21500
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/13789712057405-770e1401-e586-4850-94d8-6f710733f232.png",
+      "lowestPrice": 21500,
+      "avgPrice": 21500
     },
     {
       "id": "d02",
@@ -135,7 +138,10 @@
           "date": "2026-12-17",
           "price": 17440
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/67629627517453-4d273704-ac19-4c24-af7d-2ce397e0e980.jpg",
+      "lowestPrice": 17440,
+      "avgPrice": 17440
     },
     {
       "id": "d03",
@@ -163,7 +169,10 @@
           "date": "2026-12-17",
           "price": 5990
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/321311773008793-fc58a111-305b-4928-be55-b4c5188d4e7b.jpg",
+      "lowestPrice": 5990,
+      "avgPrice": 5990
     },
     {
       "id": "d04",
@@ -191,7 +200,10 @@
           "date": "2026-12-17",
           "price": 7300
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/bcccb422-dfae-4979-932a-a0fc5774cfd81281137301505644411.png",
+      "lowestPrice": 7300,
+      "avgPrice": 7300
     },
     {
       "id": "d05",
@@ -219,7 +231,10 @@
           "date": "2026-12-17",
           "price": 20670
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/53098638832287-cfb8dae9-047c-4fc2-9951-db464b012a36.jpg",
+      "lowestPrice": 20670,
+      "avgPrice": 20670
     },
     {
       "id": "d06",
@@ -247,7 +262,10 @@
           "date": "2026-12-17",
           "price": 8990
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/640707266102168-45fda73c-dfeb-449c-9bc3-d9084f36468e.jpg",
+      "lowestPrice": 8990,
+      "avgPrice": 8990
     },
     {
       "id": "d07",
@@ -274,7 +292,10 @@
           "date": "2026-12-17",
           "price": 5000
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/64ef5177-107e-49cd-894f-830d090601584713209276883656731.png",
+      "lowestPrice": 5000,
+      "avgPrice": 5000
     },
     {
       "id": "d08",
@@ -302,7 +323,10 @@
           "date": "2026-12-17",
           "price": 6410
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/1322587396729115-2a923c4a-d2bb-48e4-9a88-b42e00e09d80.jpg",
+      "lowestPrice": 6410,
+      "avgPrice": 6410
     },
     {
       "id": "d09",
@@ -330,7 +354,10 @@
           "date": "2026-12-17",
           "price": 6990
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/92669830213950-09684e36-f094-4671-89e5-95a58b933208.jpg",
+      "lowestPrice": 6990,
+      "avgPrice": 6990
     },
     {
       "id": "d10",
@@ -358,7 +385,10 @@
           "date": "2026-12-17",
           "price": 9120
         }
-      ]
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/rjopfaly/a10c5de5e23a4cc09dedf281b69e5dfa.jpg",
+      "lowestPrice": 9120,
+      "avgPrice": 9120
     }
   ]
 }
