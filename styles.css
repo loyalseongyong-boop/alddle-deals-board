@@ -207,7 +207,7 @@ a { color: inherit; }
   font: inherit;
   font-size: 1.08rem;
 }
-.search-box input::placeholder { color: #78818f; opacity: 1; }
+.search-box input::placeholder { color: #5b6472; opacity: 1; }
 .search-box input:focus { outline: none; }
 .search-clear {
   flex: none;

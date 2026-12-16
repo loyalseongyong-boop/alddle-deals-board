@@ -278,14 +278,19 @@
 
   /* ---------- 이벤트 ---------- */
 
+  /* 카테고리와 테마는 함께 걸면 결과가 0개가 되기 쉬워서,
+     하나를 고르면 다른 하나는 풀어 줍니다 (시니어 사용자 배려). */
   function setCategory(category) {
     state.category = CATEGORIES.indexOf(category) !== -1 ? category : "전체";
+    state.theme = null;
     writeUrlState();
     render();
   }
 
   function toggleTheme(themeId) {
-    state.theme = state.theme === themeId ? null : themeId;
+    const next = state.theme === themeId ? null : themeId;
+    state.theme = next;
+    if (next) state.category = "전체";
     writeUrlState();
     render();
   }
