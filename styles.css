@@ -210,6 +210,7 @@ a { color: inherit; }
   line-height: 1.26;
   font-weight: 900;
   letter-spacing: -0.04em;
+  text-wrap: balance;
 }
 .hero-em { color: var(--blue); }
 .hero-sub {
@@ -344,7 +345,7 @@ a { color: inherit; }
 /* ---------- 카테고리 ---------- */
 .category-nav {
   position: sticky;
-  top: 65px;
+  top: 67px;
   z-index: 30;
   background: rgba(245, 246, 248, .94);
   backdrop-filter: blur(8px);
@@ -1219,6 +1220,10 @@ a { color: inherit; }
 }
 
 @media (max-width: 639px) {
+  .brand-text span { display: none; }
+  .meta-label { display: none; }
+  .header-inner { padding-top: 10px; padding-bottom: 10px; }
+  .category-nav { top: 63px; }
   .modal {
     width: 100%;
     max-height: 94vh;
