@@ -88,13 +88,14 @@ a { color: inherit; }
   border-radius: 10px;
 }
 
-/* ---------- 대가성 고지 배너 (최상단 유지) ---------- */
+/* ---------- 대가성 고지 배너 (페이지 최하단) ---------- */
 .notice-bar {
   background: #fff8f0;
-  border-bottom: 1px solid #f2d9bf;
+  border-top: 1px solid #f2d9bf;
   color: #6b3a12;
   font-size: .9rem;
 }
+.notice-bar--bottom { border-bottom: 0; border-top: 1px solid #f2d9bf; }
 .notice-inner {
   display: flex;
   flex-wrap: wrap;
@@ -168,24 +169,64 @@ a { color: inherit; }
 .header-nav a { text-decoration: none; }
 .header-nav a:hover { color: var(--blue); }
 
-.header-meta {
-  margin: 0;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  font-size: .84rem;
-  color: var(--text-muted);
+#updatedAt { font-weight: 700; color: var(--text-soft); }
+
+/* 헤더 우측 컴팩트 버튼 (모바일) */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
   flex: none;
+  margin-left: auto;
 }
-.meta-label {
+.h-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 5px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text-soft);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  flex: none;
+  transition: border-color .15s ease, color .15s ease, background .15s ease;
+}
+.h-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-soft-2); }
+.h-btn-primary {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+.h-btn-primary:hover { background: var(--blue-dark); border-color: var(--blue-dark); color: #fff; }
+
+/* 히어로의 업데이트 배지 */
+.hero-updated {
+  margin: 12px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: .8rem;
+  color: var(--text-muted);
+}
+.hero-updated-label {
   padding: 1px 7px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: #f2f4f6;
   color: var(--text-soft);
-  font-size: .74rem;
-  font-weight: 700;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
-#updatedAt { font-weight: 700; color: var(--text-soft); }
 
 /* ---------- 히어로 ---------- */
 .hero {
@@ -224,12 +265,23 @@ a { color: inherit; }
 
 .keyword-row {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
   gap: 8px;
-  margin-bottom: 16px;
+  margin: 0 -16px 16px;
+  padding: 2px 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 16px;
 }
+.keyword-row::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .keyword {
+  flex: 0 0 auto;
+  white-space: nowrap;
   min-height: 36px;
   padding: 6px 14px;
   border: 1px solid var(--line-strong);
@@ -353,16 +405,21 @@ a { color: inherit; }
 }
 .chip-row {
   display: flex;
+  flex-wrap: nowrap;
   gap: 8px;
   padding: 10px 0;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
+  -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
-.chip-row::-webkit-scrollbar { display: none; }
+.chip-row::-webkit-scrollbar { display: none; width: 0; height: 0; }
 
 .tab {
-  flex: none;
+  flex: 0 0 auto;
+  white-space: nowrap;
   min-height: 38px;
   padding: 7px 16px;
   border: 1px solid var(--line-strong);
@@ -1162,6 +1219,7 @@ a { color: inherit; }
    ========================================================= */
 @media (min-width: 520px) {
   .wrap { padding-left: 20px; padding-right: 20px; }
+  .keyword-row { margin-left: -20px; margin-right: -20px; padding-left: 20px; padding-right: 20px; }
   .deal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .card-body { padding: 12px 12px 4px; }
   .card-name { font-size: .95rem; }
@@ -1182,6 +1240,8 @@ a { color: inherit; }
   .hero-sub { font-size: 1rem; }
   .section { padding: 30px 0; }
   .header-nav { display: flex; }
+  .header-actions { display: none; }
+  .keyword-row { justify-content: center; overflow: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
   .deal-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .stat-grid { max-width: 700px; }
   .stat-card { padding: 14px 10px; }
@@ -1234,9 +1294,19 @@ a { color: inherit; }
 
 @media (max-width: 639px) {
   .brand-text span { display: none; }
-  .meta-label { display: none; }
-  .header-inner { padding-top: 10px; padding-bottom: 10px; }
-  .category-nav { top: 63px; }
+  .header-inner {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  .brand { min-width: 0; }
+  .brand-text strong { font-size: 1.15rem; white-space: nowrap; }
+  .brand-mark { width: 38px; height: 38px; border-radius: 11px; font-size: 1.15rem; }
+  .h-btn { padding: 5px 9px; font-size: .73rem; }
+  .keyword-row { margin-left: -16px; margin-right: -16px; }
+  .hero-updated { font-size: .78rem; }
+  .category-nav { top: 59px; }
   .modal {
     width: 100%;
     max-height: 94vh;
@@ -1246,6 +1316,16 @@ a { color: inherit; }
   .modal-panel { max-height: 94vh; }
   .modal-thumb { aspect-ratio: auto; height: 38vh; max-height: 300px; }
   .modal-now { font-size: 1.5rem; }
+}
+
+/* 초소형 화면(≤359px) 헤더 한 줄 유지 */
+@media (max-width: 359px) {
+  .brand-mark { width: 32px; height: 32px; font-size: 1rem; border-radius: 9px; }
+  .brand { gap: 7px; }
+  .brand-text strong { font-size: 1.02rem; }
+  .header-actions { gap: 4px; }
+  .h-btn { padding: 4px 7px; font-size: .69rem; }
+  .category-nav { top: 53px; }
 }
 
 /* ---------- 접근성 / 인쇄 ---------- */

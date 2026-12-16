@@ -15,14 +15,6 @@
 <body>
   <a class="skip-link" href="#main">본문으로 바로 가기</a>
 
-  <!-- 쿠팡파트너스 대가성 고지 (최종 승인 심사 필수 · 최상단 고정) -->
-  <div class="notice-bar" role="note">
-    <div class="wrap notice-inner">
-      <span class="notice-tag">광고 고지</span>
-      <p>이 페이지는 <strong>쿠팡 파트너스 활동</strong>의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./">
@@ -39,10 +31,10 @@
         <a href="#suggestBox">최저가 신청</a>
       </nav>
 
-      <p class="header-meta">
-        <span class="meta-label">업데이트</span>
-        <span id="updatedAt">불러오는 중…</span>
-      </p>
+      <div class="header-actions" role="group" aria-label="바로가기">
+        <a class="h-btn" href="#dealsTitle">오늘의 할인</a>
+        <a class="h-btn h-btn-primary" href="#suggestBox">최저가 신청</a>
+      </div>
     </div>
   </header>
 
@@ -89,6 +81,11 @@
         </ul>
 
         <p id="dataNotice" class="data-notice" hidden></p>
+
+        <p class="hero-updated">
+          <span class="hero-updated-label">업데이트</span>
+          <span id="updatedAt">불러오는 중…</span>
+        </p>
       </div>
     </section>
 
@@ -220,6 +217,14 @@
         <p>운영: 우리동네 알뜰살림 운영진 · 문의는 카페 댓글로 남겨 주세요.</p>
         <p>데이터: <code>data/deals.json</code> · 구조 설명 <code>README.md</code></p>
         <p class="copyright">© 2026 알뜰딜 보드</p>
+      </div>
+    </div>
+
+    <!-- 쿠팡파트너스 대가성 고지 (페이지 최하단) -->
+    <div class="notice-bar notice-bar--bottom" role="note">
+      <div class="wrap notice-inner">
+        <span class="notice-tag">광고 고지</span>
+        <p>이 페이지는 <strong>쿠팡 파트너스 활동</strong>의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
     </div>
   </footer>
