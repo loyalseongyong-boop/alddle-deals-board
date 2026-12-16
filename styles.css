@@ -593,7 +593,7 @@ a { color: inherit; }
   text-align: center;
   padding: 10px;
 }
-.thumb-emoji { font-size: 2.3rem; line-height: 1; }
+.thumb-emoji { font-size: 2.6rem; line-height: 1; }
 .thumb-brand {
   font-size: .68rem;
   font-weight: 800;
@@ -601,6 +601,7 @@ a { color: inherit; }
   color: #a9b3bf;
   text-transform: uppercase;
 }
+.thumb-note { font-size: .66rem; font-weight: 700; color: #bcc5cf; }
 .thumb-img {
   position: absolute;
   inset: 0;
@@ -730,6 +731,7 @@ a { color: inherit; }
   justify-content: center;
   gap: 4px;
   margin: 8px 10px 10px;
+  margin-top: auto;
   min-height: 36px;
   padding: 6px 10px;
   border-radius: 10px;

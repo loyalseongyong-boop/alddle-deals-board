@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>알뜰딜 보드 — 레이아웃 확인용 임시 미리보기</title>
+<style>
+  html, body { margin: 0; background: #dfe3e8; font-family: system-ui, sans-serif; }
+  body { display: flex; gap: 20px; padding: 10px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { font-size: 12px; font-weight: 700; color: #4e5968; padding: 2px 0 6px; }
+  iframe { display: block; border: 1px solid #98a2ad; background: #fff; }
+  #mobile { width: 390px; height: 844px; border-radius: 16px; }
+  #desktop { width: 1280px; height: 800px; border-radius: 8px; }
+</style>
+</head>
+<body>
+  <figure>
+    <figcaption>모바일 390 × 844</figcaption>
+    <iframe id="mobile" src="./" title="모바일 390px 미리보기"></iframe>
+  </figure>
+  <figure>
+    <figcaption>데스크톱 1280 × 800</figcaption>
+    <iframe id="desktop" src="./?frame=desktop" title="데스크톱 1280px 미리보기"></iframe>
+  </figure>
+</body>
+</html>

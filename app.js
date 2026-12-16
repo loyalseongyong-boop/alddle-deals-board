@@ -129,13 +129,15 @@
   function thumbHtml(deal, altText) {
     const emoji = escapeHtml(deal.emoji || "🛍️");
     const brand = deal.brand ? '<span class="thumb-brand">' + escapeHtml(deal.brand) + "</span>" : "";
+    const note = deal.image ? "" : '<span class="thumb-note">이미지 준비 중</span>';
     const img = deal.image
       ? '<img class="thumb-img" src="' + escapeHtml(deal.image) + '" alt="' +
         escapeHtml(altText || "") + '" loading="lazy" decoding="async" onerror="this.remove()">'
       : "";
     return (
       '<span class="thumb">' +
-      '<span class="thumb-fallback" aria-hidden="true"><span class="thumb-emoji">' + emoji + "</span>" + brand + "</span>" +
+      '<span class="thumb-fallback" aria-hidden="true"><span class="thumb-emoji">' + emoji + "</span>" +
+      brand + note + "</span>" +
       img +
       "</span>"
     );
@@ -321,7 +323,6 @@
       '<span class="card-name">' + escapeHtml(deal.name) + "</span>",
       '<span class="price-row">',
       '<span class="price">' + won(deal.price) + "</span>",
-      rate > 0 ? '<span class="discount-rate">' + rate + "%</span>" : "",
       "</span>",
       deal.originalPrice && Number(deal.originalPrice) > Number(deal.price)
         ? '<span class="price-origin">정가 <del>' + won(deal.originalPrice) + "</del></span>"
@@ -396,9 +397,17 @@
     const innerH = H - padT - padB;
 
     const prices = points.map(function (p) { return p.price; });
-    let min = Math.min.apply(null, prices);
-    let max = Math.max.apply(null, prices);
-    if (max === min) {
+    const dataMin = Math.min.apply(null, prices);
+    const dataMax = Math.max.apply(null, prices);
+    /* 선이 위아래 끝에 붙지 않도록 그리는 범위에만 여백을 주고(세로 12%),
+       축 눈금에는 실제 확인 가격을 그대로 적습니다. */
+    let min = dataMin;
+    let max = dataMax;
+    const span = dataMax - dataMin;
+    if (span > 0) {
+      min -= span * 0.12;
+      max += span * 0.12;
+    } else {
       const pad = Math.max(Math.round(min * 0.05), 500);
       min -= pad;
       max += pad;
@@ -422,7 +431,7 @@
       " L" + first[0].toFixed(1) + " " + (padT + innerH).toFixed(1) + " Z";
 
     const gid = "chartGrad";
-    const ticks = [max, (max + min) / 2, min];
+    const ticks = [dataMax, (dataMax + dataMin) / 2, dataMin];
     const tickHtml = ticks.map(function (v) {
       const y = yAt(v);
       return (
@@ -447,7 +456,7 @@
       escapeHtml(shortDate(points[points.length - 1].date)) + "</text>";
 
     const lastLabel =
-      '<text class="chart-value" x="' + (last[0] - 4).toFixed(1) + '" y="' + (last[1] - 12).toFixed(1) +
+      '<text class="chart-value" x="' + (last[0] - 6).toFixed(1) + '" y="' + (last[1] - 14).toFixed(1) +
       '" text-anchor="end">' + wonFmt.format(prices[prices.length - 1]) + "원</text>";
 
     return (
@@ -597,6 +606,9 @@
     } else {
       el.dealModal.removeAttribute("open");
     }
+    /* close 이벤트가 없는 환경(구형 브라우저)에서도 화면 상태를 되돌립니다 */
+    document.body.classList.remove("modal-open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
     if (state.dealId) {
       state.dealId = null;
       writeUrlState();
