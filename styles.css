@@ -965,6 +965,7 @@ a { color: inherit; }
   flex-direction: column;
   gap: 14px;
   overscroll-behavior: contain;
+  overflow-x: hidden;
 }
 .modal-thumb {
   position: relative;
@@ -977,7 +978,7 @@ a { color: inherit; }
   background: #f7f8fa;
   overflow: hidden;
 }
-.modal-info { flex: none; min-width: 0; }
+.modal-info { flex: none; min-width: 0; width: 100%; }
 .modal-thumb .thumb-emoji { font-size: 3.4rem; }
 .modal-thumb .thumb-img { object-fit: contain; padding: 8px; }
 
@@ -1216,6 +1217,7 @@ a { color: inherit; }
   .modal-scroll { flex-direction: row; align-items: flex-start; gap: 18px; padding: 12px 18px 4px; }
   .modal-head { padding: 14px 18px 0; }
   .modal-thumb { width: 240px; flex: 0 0 240px; max-height: none; }
+  .modal-info { flex: 1 1 auto; width: auto; }
   .modal-actions { padding: 14px 18px 10px; }
   .modal-note { padding: 0 18px 14px; }
 }
