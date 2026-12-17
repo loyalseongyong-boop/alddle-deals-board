@@ -25,16 +25,17 @@
   let meta = {};
   let loaded = false;
   let lastFocus = null;
+  let keywordOpen = false;
 
   const el = {
     updatedAt: document.getElementById("updatedAt"),
     dataNotice: document.getElementById("dataNotice"),
+    searchWrap: document.getElementById("searchWrap"),
+    keywordPanel: document.getElementById("keywordPanel"),
     keywordRow: document.getElementById("keywordRow"),
     search: document.getElementById("search"),
     searchClear: document.getElementById("searchClear"),
-    statTracked: document.getElementById("statTracked"),
-    statDeals: document.getElementById("statDeals"),
-    statDiscount: document.getElementById("statDiscount"),
+    boardSummary: document.getElementById("boardSummary"),
     categoryTabs: document.getElementById("categoryTabs"),
     themeGrid: document.getElementById("themeGrid"),
     dealGrid: document.getElementById("dealGrid"),
@@ -225,30 +226,18 @@
     return list;
   }
 
-  /* ---------- 요약 지표 (모두 실제 데이터에서 계산) ---------- */
+  /* ---------- 요약 (모두 실제 데이터에서 계산) ---------- */
 
+  /* 카드마다 반복되던 ‘가격추적중’ 배지를 빼고, 목록 제목 옆 한 줄로 합칩니다. */
   function renderStats() {
     const total = deals.length;
-    let discountSum = 0;
     let discountCount = 0;
-    let special = 0;
 
     deals.forEach(function (deal) {
-      const rate = discountRate(deal);
-      if (rate > 0) {
-        discountSum += rate;
-        discountCount += 1;
-      }
-      if (rate > 0 || priceStatus(deal) === "역대 최저가" || priceStatus(deal) === "최저가 알림") {
-        special += 1;
-      }
+      if (discountRate(deal) > 0) discountCount += 1;
     });
 
-    el.statTracked.textContent = total + "종";
-    el.statDeals.textContent = special + "개";
-    el.statDiscount.textContent = discountCount
-      ? "-" + Math.round(discountSum / discountCount) + "%"
-      : "–";
+    el.boardSummary.textContent = "추적 중 " + total + "종 · 할인 " + discountCount + "종";
   }
 
   function renderKeywords() {
@@ -311,7 +300,9 @@
       '<span class="card-thumb">',
       thumbHtml(deal, ""),
       rate > 0 ? '<span class="badge-rate">' + rate + "%</span>" : "",
-      '<span class="badge-status ' + statusClass(deal) + '">' + escapeHtml(priceStatus(deal)) + "</span>",
+      priceStatus(deal) !== "가격추적중"
+        ? '<span class="badge-status ' + statusClass(deal) + '">' + escapeHtml(priceStatus(deal)) + "</span>"
+        : "",
       "</span>",
       '<span class="card-body">',
       '<span class="card-tags">',
@@ -340,6 +331,13 @@
 
   function renderSummary(list) {
     if (!loaded) return;
+    const filtered = state.category !== "전체" || !!state.theme || !!state.q;
+    if (!filtered && list.length) {
+      el.resultSummary.hidden = true;
+      el.resultSummary.textContent = "";
+      return;
+    }
+    el.resultSummary.hidden = false;
     if (!list.length) {
       el.resultSummary.textContent = "조건에 맞는 상품이 없습니다.";
       return;
@@ -615,6 +613,24 @@
     }
   }
 
+  /* ---------- 추천 키워드 드롭다운 ---------- */
+
+  function openKeywords() {
+    if (!el.keywordPanel || !el.keywordRow.children.length) return;
+    if (!keywordOpen) {
+      keywordOpen = true;
+      el.keywordPanel.hidden = false;
+      el.search.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  function closeKeywords() {
+    if (!el.keywordPanel) return;
+    keywordOpen = false;
+    el.keywordPanel.hidden = true;
+    el.search.setAttribute("aria-expanded", "false");
+  }
+
   /* ---------- 이벤트 ---------- */
 
   /* 카테고리와 테마는 함께 걸면 결과가 0개가 되기 쉬워서,
@@ -664,6 +680,7 @@
       state.q = btn.getAttribute("data-keyword") || "";
       state.theme = null;
       el.search.value = state.q;
+      closeKeywords();
       writeUrlState();
       render();
       const list = visibleDeals();
@@ -671,6 +688,16 @@
         const target = document.getElementById("dealsTitle");
         if (target && target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "start" });
       }
+    });
+
+    /* 추천 키워드는 검색창을 누르면 드롭다운으로 열리고, 바깥을 누르면 닫힙니다. */
+    el.search.addEventListener("focus", openKeywords);
+    el.search.addEventListener("click", openKeywords);
+
+    document.addEventListener("click", function (event) {
+      if (!keywordOpen) return;
+      if (el.searchWrap && el.searchWrap.contains(event.target)) return;
+      closeKeywords();
     });
 
     let searchTimer = null;
@@ -688,10 +715,15 @@
       if (event.key === "Enter") {
         event.preventDefault();
         state.q = el.search.value.trim();
+        closeKeywords();
         writeUrlState();
         render();
       }
       if (event.key === "Escape") {
+        if (keywordOpen) {
+          closeKeywords();
+          return;
+        }
         el.search.value = "";
         resetFilters(false);
         el.search.focus();
@@ -704,6 +736,7 @@
       writeUrlState();
       render();
       el.search.focus();
+      closeKeywords();
     });
 
     el.sort.addEventListener("change", function () {

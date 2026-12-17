@@ -39,53 +39,33 @@
   </header>
 
   <main id="main">
-    <!-- 히어로: 요약 지표 + 인기 검색어 + 검색창 -->
+    <!-- 히어로: 제목 1줄 + 검색창 (추천 키워드는 검색창 포커스 시 드롭다운) -->
     <section class="hero">
       <div class="wrap hero-inner">
-        <p class="hero-eyebrow">당근 카페 ‘우리동네 알뜰살림’ × 쿠팡 최저가 추적</p>
         <h1>생필품 가격, <span class="hero-em">지금이 최저가</span>인지 확인</h1>
-        <p class="hero-sub">
-          휴지·세제·겨울용품을 <strong>단위당 단가</strong>와 <strong>가격 추적 기록</strong>으로 비교해요.
-          가격은 쿠팡 판매 페이지 기준이며, 결제 화면의 금액이 최종입니다.
-        </p>
 
-        <div class="keyword-row" id="keywordRow" aria-label="인기 검색어">
-          <!-- app.js 가 meta.hotKeywords 로 채웁니다 -->
+        <div class="search-wrap" id="searchWrap">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <label class="sr-only" for="search">상품 찾기</label>
+            <input
+              id="search"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              placeholder="상품명·키워드로 찾기"
+              aria-controls="keywordPanel"
+              aria-expanded="false">
+            <button id="searchClear" class="search-clear" type="button" hidden>지우기</button>
+          </div>
+
+          <div class="keyword-panel" id="keywordPanel" hidden>
+            <p class="keyword-panel-title">추천 검색어</p>
+            <div class="keyword-row" id="keywordRow" aria-label="추천 검색어">
+              <!-- app.js 가 meta.hotKeywords 로 채웁니다 -->
+            </div>
+          </div>
         </div>
-
-        <div class="search-box">
-          <span class="search-icon" aria-hidden="true">🔍</span>
-          <label class="sr-only" for="search">상품 찾기</label>
-          <input
-            id="search"
-            type="search"
-            inputmode="search"
-            autocomplete="off"
-            placeholder="상품명·키워드로 찾기">
-          <button id="searchClear" class="search-clear" type="button" hidden>지우기</button>
-        </div>
-
-        <ul class="stat-grid" aria-label="보드 요약 지표">
-          <li class="stat-card">
-            <strong id="statTracked">–</strong>
-            <span>추적 중인 생필품</span>
-          </li>
-          <li class="stat-card">
-            <strong id="statDeals" class="is-green">–</strong>
-            <span>지금 최저가·특가 상품</span>
-          </li>
-          <li class="stat-card">
-            <strong id="statDiscount" class="is-red">–</strong>
-            <span>평균 할인율 <small>(할인 상품 기준)</small></span>
-          </li>
-        </ul>
-
-        <p id="dataNotice" class="data-notice" hidden></p>
-
-        <p class="hero-updated">
-          <span class="hero-updated-label">업데이트</span>
-          <span id="updatedAt">불러오는 중…</span>
-        </p>
       </div>
     </section>
 
@@ -101,25 +81,10 @@
       </div>
     </nav>
 
-    <section class="section themes-section" aria-labelledby="themesTitle">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="themesTitle">이번 주 절약 테마</h2>
-          <p>카페 절약꿀팁 글과 함께 보면 좋아요. 테마를 누르면 관련 상품만 모아 보여드려요.</p>
-        </div>
-        <div class="theme-grid" id="themeGrid">
-          <!-- app.js 가 data/deals.json 의 themes 로 채웁니다 -->
-        </div>
-      </div>
-    </section>
-
     <section class="section deals-section" aria-labelledby="dealsTitle">
       <div class="wrap">
         <div class="section-head deals-head">
-          <div>
-            <h2 id="dealsTitle">오늘의 할인 상품</h2>
-            <p>카드를 누르면 가격 추이와 평소 가격 대비 비교를 볼 수 있어요.</p>
-          </div>
+          <h2 id="dealsTitle">오늘의 할인 상품</h2>
           <div class="sort-box">
             <label for="sort">정렬</label>
             <select id="sort">
@@ -128,9 +93,15 @@
               <option value="price">낮은 가격순</option>
             </select>
           </div>
+          <p class="board-summary" aria-live="polite">
+            <span id="boardSummary">상품을 불러오는 중…</span>
+            <span class="summary-sep" aria-hidden="true">·</span>
+            <span class="summary-updated">업데이트 <span id="updatedAt">불러오는 중…</span></span>
+            <span id="resultSummary" class="result-summary" hidden></span>
+          </p>
         </div>
 
-        <p id="resultSummary" class="result-summary" aria-live="polite">상품을 불러오는 중…</p>
+        <p id="dataNotice" class="data-notice" hidden></p>
 
         <div class="filter-status" id="filterStatus" hidden>
           <p id="filterStatusText"></p>
@@ -151,6 +122,18 @@
           <p class="state-title">상품 목록을 불러오지 못했어요</p>
           <p class="state-desc">잠시 뒤 새로고침 해 주세요. 계속 이러면 운영자에게 알려 주세요.</p>
           <button type="button" class="btn-reset" id="retryLoad">다시 불러오기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section themes-section" aria-labelledby="themesTitle">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="themesTitle">이번 주 절약 테마</h2>
+          <p>카페 절약꿀팁 글과 함께 보면 좋아요. 테마를 누르면 관련 상품만 모아 보여드려요.</p>
+        </div>
+        <div class="theme-grid" id="themeGrid">
+          <!-- app.js 가 data/deals.json 의 themes 로 채웁니다 -->
         </div>
       </div>
     </section>
