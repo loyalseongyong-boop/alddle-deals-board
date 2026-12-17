@@ -128,7 +128,7 @@ wrangler.jsonc      Cloudflare Workers 정적 에셋 설정
   "title": "알뜰딜 보드",
   "updatedAt": "2026-12-17",
   "dataStatus": "쿠팡파트너스 실링크 반영 (2026-12-17 기준)",
-  "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun",
+  "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
   "cafeName": "우리동네 알뜰살림",
   "hotKeywords": ["화장지", "세탁", "결로", "수세미", "뽁뽁이", "대용량"],
   "notice": "이 페이지에는 쿠팡파트너스 활동의 … 링크가 포함되어 있습니다."
@@ -139,7 +139,7 @@ wrangler.jsonc      Cloudflare Workers 정적 에셋 설정
 | --- | --- |
 | `updatedAt` | 헤더의 ‘업데이트’ 날짜, 상세 모달 하단의 가격 기준일 |
 | `notice` | 히어로 아래 주의 문구 (가격 변동 안내) |
-| `suggestUrl` | **최저가 알림·상품 제안 CTA가 가리키는 주소.** 카페 전용 제안 글을 만들면 이 값만 바꾸면 됩니다 (지금은 카페 홈) |
+| `suggestUrl` | **최저가 알림·상품 제안 CTA가 가리키는 주소.** 카페 전용 제안 글을 만들면 이 값만 바꾸면 됩니다 (현재: 카페 `💰 절약꿀팁` 제안 글 `dE3rp1JA`) |
 | `cafeName` | 카페 이름 (안내 문구용) |
 | `hotKeywords` | 검색창을 누르면 아래로 열리는 **추천 검색어** 칩. 실제 상품에 걸리는 단어로 넣어야 결과가 나옵니다 |
 
@@ -158,7 +158,7 @@ wrangler.jsonc      Cloudflare Workers 정적 에셋 설정
 
 사이트는 정적 파일이라 **자체 푸시 알림 서버가 없습니다.** 그래서 지금은 “사이트가 알려 주는 구조”로 운영합니다.
 
-1. 사이트 하단 **‘원하는 생필품, 최저가 추적 신청하세요’** 배너 → `meta.suggestUrl`(당근 카페)로 이동
+1. 사이트 하단 **‘원하는 생필품, 최저가 추적 신청하세요’** 배너 → `meta.suggestUrl`(당근 카페 `💰 절약꿀팁` 제안 글)로 이동
 2. 카페 글·댓글로 들어온 제품을 운영진이 `deals.json`에 등록하고 `priceStatus: "가격추적중"`으로 추적 시작
 3. 가격이 추적 최저가를 찍으면 `priceStatus: "역대 최저가"` + `lowestPrice` 갱신 → 보드 카드 배지가 바뀌고, 같은 내용을 카페 `🔥 핫딜정보` 글과 함께 올림
 4. 상품 상세 모달의 **`이 상품 최저가 알림/문의 (당근 카페)`** 버튼도 같은 `suggestUrl`로 연결됩니다
