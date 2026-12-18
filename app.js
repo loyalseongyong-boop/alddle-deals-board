@@ -12,6 +12,24 @@
   const DEFAULT_SUGGEST_URL = "https://cafe.daangn.com/yongdon-doeneun";
   const STATUS_LABELS = ["역대 최저가", "최저가 알림", "가격추적중"];
 
+  /* 판매 플랫폼별 표시 문구 (deal.platform 이 없으면 쿠팡) */
+  const PLATFORMS = {
+    coupang: {
+      label: "쿠팡",
+      cardCta: "쿠팡 바로가기",
+      modalCta: "쿠팡에서 구매하기 →",
+      shopUrl: "https://www.coupang.com/",
+      notice: "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
+    },
+    naver: {
+      label: "네이버",
+      cardCta: "네이버 바로가기",
+      modalCta: "네이버에서 구매하기 →",
+      shopUrl: "https://shopping.naver.com/",
+      notice: "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다."
+    }
+  };
+
   const state = {
     category: "전체",
     theme: null,
@@ -102,6 +120,35 @@
   function priceStatus(deal) {
     const value = String(deal.priceStatus || "").trim();
     return STATUS_LABELS.indexOf(value) !== -1 ? value : "가격추적중";
+  }
+
+  /* 판매 플랫폼: platform 이 'naver' 면 네이버, 그 외(또는 없음)는 쿠팡 */
+  function platformOf(deal) {
+    const value = String(deal && deal.platform || "").toLowerCase();
+    return value === "naver" ? "naver" : "coupang";
+  }
+
+  function platformInfo(deal) {
+    return PLATFORMS[platformOf(deal)];
+  }
+
+  /* 상품 링크: 범용 url 우선, 없으면 플랫폼별 기존 필드 */
+  function dealUrl(deal) {
+    if (!deal) return "";
+    if (deal.url) return deal.url;
+    if (platformOf(deal) === "naver") return deal.naverUrl || "";
+    return deal.coupangUrl || "";
+  }
+
+  /* 대가성 문구: 상품에 partnerNotice 가 있으면 우선, 없으면 플랫폼 기본 문구 */
+  function partnerNotice(deal) {
+    const custom = String(deal && deal.partnerNotice || "").trim();
+    return custom || platformInfo(deal).notice;
+  }
+
+  /* 모달에 대가성 문구를 따로 보여 줄 상품(네이버 등 쿠팡 외 플랫폼·개별 문구 지정) */
+  function needsPartnerNotice(deal) {
+    return platformOf(deal) !== "coupang" || !!(deal && String(deal.partnerNotice || "").trim());
   }
 
   function statusClass(deal) {
@@ -321,9 +368,9 @@
       unitBits.length ? '<span class="card-unit">' + unitBits.join(" · ") + "</span>" : "",
       "</span>",
       "</button>",
-      '<a class="card-cta" href="' + escapeHtml(deal.coupangUrl || "https://www.coupang.com/") +
+      '<a class="card-cta" href="' + escapeHtml(dealUrl(deal) || platformInfo(deal).shopUrl) +
         '" target="_blank" rel="sponsored noopener noreferrer">',
-      '<span>쿠팡 바로가기</span><span class="cta-arrow" aria-hidden="true">→</span>',
+      '<span>' + escapeHtml(platformInfo(deal).cardCta) + '</span><span class="cta-arrow" aria-hidden="true">→</span>',
       "</a>",
       "</article>"
     ].join("");
@@ -569,11 +616,14 @@
       "</div>",
       "</div>",
       '<div class="modal-actions">',
-      '<a class="btn-buy" href="' + escapeHtml(deal.coupangUrl || "https://www.coupang.com/") +
-        '" target="_blank" rel="sponsored noopener noreferrer">쿠팡에서 구매하기 →</a>',
+      '<a class="btn-buy" href="' + escapeHtml(dealUrl(deal) || platformInfo(deal).shopUrl) +
+        '" target="_blank" rel="sponsored noopener noreferrer">' + escapeHtml(platformInfo(deal).modalCta) + '</a>',
       '<a class="btn-cafe" href="' + escapeHtml(suggestUrl()) +
         '" target="_blank" rel="noopener noreferrer">이 상품 최저가 알림/문의 (당근 카페)</a>',
       "</div>",
+      needsPartnerNotice(deal)
+        ? '<p class="modal-partner" role="note">' + escapeHtml(partnerNotice(deal)) + '</p>'
+        : "",
       '<p class="modal-note">가격은 ' + escapeHtml(meta.updatedAt || "확인 시점") + " 확인 기준이며, 결제 화면의 금액이 최종입니다. 가격 추적은 확인할 때마다 기록됩니다.</p>"
     ].join("");
   }

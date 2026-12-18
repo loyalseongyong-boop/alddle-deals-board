@@ -3,7 +3,7 @@
     "title": "알뜰딜 보드",
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
     "updatedAt": "2026-12-18",
-    "dataStatus": "쿠팡파트너스 실링크 반영 (2026-12-18 기준)",
+    "dataStatus": "쿠팡파트너스·네이버 쇼핑 커넥트 실링크 반영 (2026-12-18 기준)",
     "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
     "cafeName": "우리동네 알뜰살림",
     "hotKeywords": [
@@ -485,6 +485,39 @@
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/d99b/104ea49c7ccbb004c5ed4a89d9fd5a7ef6501d4693c8428b8a796fc84989.jpg",
       "lowestPrice": 85900,
       "avgPrice": 85900
+    },
+    {
+      "id": "d14",
+      "name": "홀리닭 바로먹는 실온 닭가슴살 5종혼합 20팩",
+      "category": "식품·간식",
+      "brand": "홀리닭",
+      "originalPrice": 42000,
+      "price": 30150,
+      "unitPrice": "100g당 1,370원",
+      "unitNote": "110g×20팩 · 실온보관 · 네이버 내일배송",
+      "memo": "조리 없이 바로 먹는 실온 닭가슴살이에요. 마일드·훈제·데리야끼·핫스파이시·커리 5종 중 골라 20개 구성, 평점 4.79(리뷰 13,610건)예요.",
+      "tags": [
+        "식품·간식",
+        "닭가슴살",
+        "고단백"
+      ],
+      "emoji": "🍗",
+      "recommended": 8,
+      "badge": "고단백",
+      "isExample": false,
+      "platform": "naver",
+      "url": "https://naver.me/xB7xaLug",
+      "partnerNotice": "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-18",
+          "price": 30150
+        }
+      ],
+      "image": "https://shop-phinf.pstatic.net/20251027_40/1761546999941RooCL_JPEG/20988619145004672_341811188.jpg?type=o1000_webp",
+      "lowestPrice": 30150,
+      "avgPrice": 30150
     }
   ]
 }
