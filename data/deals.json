@@ -2,8 +2,8 @@
   "meta": {
     "title": "알뜰딜 보드",
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
-    "updatedAt": "2026-12-17",
-    "dataStatus": "쿠팡파트너스 실링크 반영 (2026-12-17 기준)",
+    "updatedAt": "2026-12-18",
+    "dataStatus": "쿠팡파트너스 실링크 반영 (2026-12-18 기준)",
     "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
     "cafeName": "우리동네 알뜰살림",
     "hotKeywords": [
@@ -12,7 +12,8 @@
       "결로",
       "수세미",
       "뽁뽁이",
-      "대용량"
+      "대용량",
+      "기저귀"
     ],
     "notice": ""
   },
@@ -389,6 +390,37 @@
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/rjopfaly/a10c5de5e23a4cc09dedf281b69e5dfa.jpg",
       "lowestPrice": 9120,
       "avgPrice": 9120
+    },
+    {
+      "id": "d11",
+      "name": "하기스 맥스드라이 팬티형 기저귀 여아용 대형, 4단계, 52매",
+      "category": "생필품",
+      "brand": "하기스",
+      "originalPrice": null,
+      "price": 27900,
+      "unitPrice": "1매당 537원",
+      "unitNote": "52매×1팩 · 4단계",
+      "memo": "카페 회원(꽃마음님) 요청 제품 · 평소 구매가 28,000원보다 100원 저렴해요.",
+      "tags": [
+        "생필품",
+        "기저귀",
+        "회원요청"
+      ],
+      "emoji": "👶",
+      "recommended": 10,
+      "badge": "회원요청",
+      "isExample": false,
+      "coupangUrl": "https://link.coupang.com/a/jzHwNl2yVE",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-18",
+          "price": 27900
+        }
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/259379465594268-80d55aa8-01ec-4a5e-8dfe-f6d120de32fd.png",
+      "lowestPrice": 27900,
+      "avgPrice": 27900
     }
   ]
 }
