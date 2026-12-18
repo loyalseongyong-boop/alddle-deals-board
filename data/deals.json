@@ -13,7 +13,9 @@
       "수세미",
       "뽁뽁이",
       "대용량",
-      "기저귀"
+      "기저귀",
+      "햇반",
+      "닭가슴살"
     ],
     "notice": ""
   },
@@ -421,6 +423,68 @@
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/259379465594268-80d55aa8-01ec-4a5e-8dfe-f6d120de32fd.png",
       "lowestPrice": 27900,
       "avgPrice": 27900
+    },
+    {
+      "id": "d12",
+      "name": "CJ제일제당 햇반 백미밥, 210g, 24개",
+      "category": "식품·간식",
+      "brand": "CJ제일제당",
+      "originalPrice": 40800,
+      "price": 26080,
+      "unitPrice": "100g당 517원",
+      "unitNote": "210g×24개 · 실온보관",
+      "memo": "전자레인지 2분이면 한 끼 뚝딱. 210g 24개 대용량이라 겨울 비상식량으로도 좋아요.",
+      "tags": [
+        "식품·간식",
+        "즉석밥",
+        "대용량"
+      ],
+      "emoji": "🍚",
+      "recommended": 9,
+      "badge": "대용량",
+      "isExample": false,
+      "coupangUrl": "https://link.coupang.com/a/jzTAFRud40",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-18",
+          "price": 26080
+        }
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/57327200653613-5ed7fb43-4ed4-41f3-b739-20bb7761dcd4.png",
+      "lowestPrice": 26080,
+      "avgPrice": 26080
+    },
+    {
+      "id": "d13",
+      "name": "국내산 바로먹는 실온 닭가슴살 5종 혼합 홀리닭 다이어트 식단 단백질 간편한 실온보관 헬스 닭가슴살추천, 110g, 60개",
+      "category": "식품·간식",
+      "brand": "홀리닭",
+      "originalPrice": 120000,
+      "price": 85900,
+      "unitPrice": "100g당 1,302원",
+      "unitNote": "110g×60개 · 실온보관",
+      "memo": "5종 혼합(마일드·훈제·데리야끼·핫스파이시·커리) · 리뷰 2,888건 평점 4.5예요.",
+      "tags": [
+        "식품·간식",
+        "닭가슴살",
+        "고단백"
+      ],
+      "emoji": "🍗",
+      "recommended": 8,
+      "badge": "고단백",
+      "isExample": false,
+      "coupangUrl": "https://link.coupang.com/a/jzTByhc4sK",
+      "priceStatus": "가격추적중",
+      "priceHistory": [
+        {
+          "date": "2026-12-18",
+          "price": 85900
+        }
+      ],
+      "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/vendor_inventory/d99b/104ea49c7ccbb004c5ed4a89d9fd5a7ef6501d4693c8428b8a796fc84989.jpg",
+      "lowestPrice": 85900,
+      "avgPrice": 85900
     }
   ]
 }
