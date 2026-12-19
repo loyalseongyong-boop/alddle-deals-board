@@ -737,6 +737,15 @@ a { color: inherit; }
   text-overflow: ellipsis;
 }
 .card-unit strong { color: var(--text-soft); }
+.card-coupon {
+  display: block;
+  font-size: .72rem;
+  font-weight: 800;
+  color: var(--red);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .card-cta {
   display: flex;
@@ -1029,6 +1038,16 @@ a { color: inherit; }
 }
 .modal-was { font-size: .86rem; color: var(--text-muted); }
 .modal-was del { text-decoration-thickness: 1.5px; }
+.modal-coupon {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: .84rem;
+  font-weight: 800;
+  line-height: 1.45;
+}
 
 .modal-memo {
   margin: 0 0 12px;

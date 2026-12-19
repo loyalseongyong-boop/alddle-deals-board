@@ -366,6 +366,7 @@
         ? '<span class="price-origin">정가 <del>' + won(deal.originalPrice) + "</del></span>"
         : "",
       unitBits.length ? '<span class="card-unit">' + unitBits.join(" · ") + "</span>" : "",
+      deal.couponPrice ? '<span class="card-coupon">🎟️ 쿠폰 적용 시 ' + won(deal.couponPrice) + "</span>" : "",
       "</span>",
       "</button>",
       '<a class="card-cta" href="' + escapeHtml(dealUrl(deal) || platformInfo(deal).shopUrl) +
@@ -607,6 +608,7 @@
       rate > 0 ? '<span class="modal-rate">' + rate + "%</span>" : "",
       original > price ? '<span class="modal-was">정가 <del>' + won(original) + "</del></span>" : "",
       "</div>",
+      deal.couponNote ? '<p class="modal-coupon">🎟️ ' + escapeHtml(deal.couponNote) + "</p>" : "",
       deal.memo ? '<p class="modal-memo">💡 ' + escapeHtml(deal.memo) + "</p>" : "",
       '<section class="price-panel" aria-labelledby="pricePanelTitle">',
       '<h3 id="pricePanelTitle">가격 요약</h3>',
