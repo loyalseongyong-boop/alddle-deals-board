@@ -2,7 +2,7 @@
   "meta": {
     "title": "알뜰딜 보드",
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
-    "updatedAt": "2026-12-19",
+    "updatedAt": "2026-12-21",
     "dataStatus": "쿠팡파트너스·네이버 쇼핑 커넥트 실링크 반영 (2026-12-18 기준)",
     "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
     "cafeName": "우리동네 알뜰살림",
@@ -94,8 +94,6 @@
       "unitPrice": "1롤당 717원",
       "unitNote": "30롤 · 3겹 · 로켓배송",
       "memo": "리뷰 32만 건 넘는 스테디셀러예요. 도톰한 3겹이라 사용량이 덜해요.",
-      "couponPrice": 19410,
-      "couponNote": "쿠폰 적용 시 19,410원 · 쿠폰 2,090원 · 계정 조건에 따라 다를 수 있음",
       "tags": [
         "생필품",
         "대용량",
@@ -308,8 +306,8 @@
       "category": "겨울대비",
       "brand": "스카트",
       "originalPrice": 10900,
-      "price": 6410,
-      "unitPrice": "1개당 641원",
+      "price": 6480,
+      "unitPrice": "1개당 648원",
       "unitNote": "10개입 · 로켓배송",
       "memo": "겨울에도 옷장 곰팡이는 생겨요. 개당 600원대로 부담 없이 바꿔 주기 좋아요.",
       "tags": [
@@ -327,11 +325,15 @@
         {
           "date": "2026-12-17",
           "price": 6410
+        },
+        {
+          "date": "2026-12-21",
+          "price": 6480
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/1322587396729115-2a923c4a-d2bb-48e4-9a88-b42e00e09d80.jpg",
       "lowestPrice": 6410,
-      "avgPrice": 6410
+      "avgPrice": 6445
     },
     {
       "id": "d09",
@@ -401,10 +403,12 @@
       "category": "생필품",
       "brand": "하기스",
       "originalPrice": null,
-      "price": 27750,
-      "unitPrice": "1매당 534원",
+      "price": 27900,
+      "unitPrice": "1매당 537원",
       "unitNote": "52매×1팩 · 4단계",
-      "memo": "카페 회원(꽃마음님) 요청 제품 · 평소 구매가 28,000원보다 250원 저렴해요.",
+      "memo": "카페 회원(꽃마음님) 요청 제품 · 평소 구매가 28,000원보다 100원 저렴해요.",
+      "couponPrice": 26900,
+      "couponNote": "쿠폰 적용 시 26,900원 · 쿠폰 1,000원 · 계정 조건에 따라 다를 수 있음 · 기록 기준 역대 최저가 갱신(이전 최저 27,750원)",
       "tags": [
         "생필품",
         "기저귀",
@@ -424,11 +428,15 @@
         {
           "date": "2026-12-19",
           "price": 27750
+        },
+        {
+          "date": "2026-12-21",
+          "price": 27900
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/259379465594268-80d55aa8-01ec-4a5e-8dfe-f6d120de32fd.png",
       "lowestPrice": 27750,
-      "avgPrice": 27825
+      "avgPrice": 27850
     },
     {
       "id": "d12",
