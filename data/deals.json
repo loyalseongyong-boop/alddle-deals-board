@@ -2,7 +2,7 @@
   "meta": {
     "title": "알뜰딜 보드",
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
-    "updatedAt": "2026-12-21",
+    "updatedAt": "2026-12-22",
     "dataStatus": "쿠팡파트너스·네이버 쇼핑 커넥트 실링크 반영 (2026-12-18 기준)",
     "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
     "cafeName": "우리동네 알뜰살림",
@@ -372,8 +372,8 @@
       "category": "식품·간식",
       "brand": "탐라황감",
       "originalPrice": null,
-      "price": 9120,
-      "unitPrice": "1kg당 3,040원",
+      "price": 8980,
+      "unitPrice": "1kg당 2,993원",
       "unitNote": "3kg · 대과 · 로켓프레시",
       "memo": "리뷰 9만 건 넘는 제철 감귤이에요. 받자마자 한 알씩 골라 두세요.",
       "tags": [
@@ -391,11 +391,15 @@
         {
           "date": "2026-12-17",
           "price": 9120
+        },
+        {
+          "date": "2026-12-22",
+          "price": 8980
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/rjopfaly/a10c5de5e23a4cc09dedf281b69e5dfa.jpg",
-      "lowestPrice": 9120,
-      "avgPrice": 9120
+      "lowestPrice": 8980,
+      "avgPrice": 9050
     },
     {
       "id": "d11",
@@ -407,8 +411,6 @@
       "unitPrice": "1매당 537원",
       "unitNote": "52매×1팩 · 4단계",
       "memo": "카페 회원(꽃마음님) 요청 제품 · 평소 구매가 28,000원보다 100원 저렴해요.",
-      "couponPrice": 26900,
-      "couponNote": "쿠폰 적용 시 26,900원 · 쿠폰 1,000원 · 계정 조건에 따라 다를 수 있음 · 기록 기준 역대 최저가 갱신(이전 최저 27,750원)",
       "tags": [
         "생필품",
         "기저귀",
