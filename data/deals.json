@@ -2,7 +2,7 @@
   "meta": {
     "title": "알뜰딜 보드",
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
-    "updatedAt": "2026-12-22",
+    "updatedAt": "2026-12-23",
     "dataStatus": "쿠팡파트너스·네이버 쇼핑 커넥트 실링크 반영 (2026-12-18 기준)",
     "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
     "cafeName": "우리동네 알뜰살림",
@@ -90,8 +90,8 @@
       "category": "생필품",
       "brand": "크리넥스",
       "originalPrice": null,
-      "price": 21500,
-      "unitPrice": "1롤당 717원",
+      "price": 21570,
+      "unitPrice": "1롤당 719원",
       "unitNote": "30롤 · 3겹 · 로켓배송",
       "memo": "리뷰 32만 건 넘는 스테디셀러예요. 도톰한 3겹이라 사용량이 덜해요.",
       "tags": [
@@ -109,11 +109,15 @@
         {
           "date": "2026-12-17",
           "price": 21500
+        },
+        {
+          "date": "2026-12-23",
+          "price": 21570
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/13789712057405-770e1401-e586-4850-94d8-6f710733f232.png",
       "lowestPrice": 21500,
-      "avgPrice": 21500
+      "avgPrice": 21535
     },
     {
       "id": "d02",
@@ -516,6 +520,8 @@
       "unitPrice": "100g당 1,370원",
       "unitNote": "110g×20팩 · 실온보관 · 네이버 내일배송",
       "memo": "조리 없이 바로 먹는 실온 닭가슴살이에요. 마일드·훈제·데리야끼·핫스파이시·커리 5종 중 골라 20개 구성, 평점 4.79(리뷰 13,610건)예요.",
+      "couponPrice": 28550,
+      "couponNote": "최대할인가 28,550원 · 쿠폰·멤버십 등 계정 조건에 따라 다를 수 있음 · 이전 최대할인가 28,800원",
       "tags": [
         "식품·간식",
         "닭가슴살",
