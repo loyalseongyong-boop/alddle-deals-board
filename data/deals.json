@@ -2,7 +2,7 @@
   "meta": {
     "title": "알뜰딜 보드",
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
-    "updatedAt": "2026-12-24",
+    "updatedAt": "2026-12-25",
     "dataStatus": "쿠팡파트너스·네이버 쇼핑 커넥트 실링크 반영 (2026-12-18 기준)",
     "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
     "cafeName": "우리동네 알뜰살림",
@@ -125,11 +125,10 @@
       "category": "생필품",
       "brand": "리큐",
       "originalPrice": 44600,
-      "price": 16060,
-      "unitPrice": "100ml당 229원",
+      "price": 17440,
+      "unitPrice": "100ml당 249원",
       "unitNote": "7L · 로켓배송",
       "memo": "한 번에 7L라 리필 살 일이 없어요. 세탁량 많은 집 단가 방어용으로 좋아요.",
-      "couponNote": "쿠폰할인가 16,060원 기준 · 쿠폰·계정 조건에 따라 다를 수 있음 · 기록상 최저가 갱신(이전 최저 17,440원)",
       "tags": [
         "생필품",
         "대용량",
@@ -149,11 +148,15 @@
         {
           "date": "2026-12-24",
           "price": 16060
+        },
+        {
+          "date": "2026-12-25",
+          "price": 17440
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/67629627517453-4d273704-ac19-4c24-af7d-2ce397e0e980.jpg",
       "lowestPrice": 16060,
-      "avgPrice": 16750
+      "avgPrice": 16980
     },
     {
       "id": "d03",
@@ -389,8 +392,8 @@
       "category": "식품·간식",
       "brand": "탐라황감",
       "originalPrice": null,
-      "price": 9120,
-      "unitPrice": "1kg당 3,040원",
+      "price": 9990,
+      "unitPrice": "1kg당 3,330원",
       "unitNote": "3kg · 대과 · 로켓프레시",
       "memo": "리뷰 9만 건 넘는 제철 감귤이에요. 받자마자 한 알씩 골라 두세요.",
       "tags": [
@@ -400,7 +403,7 @@
       ],
       "emoji": "🍊",
       "recommended": 5,
-      "badge": "품절임박",
+      "badge": "일시품절",
       "isExample": false,
       "coupangUrl": "https://link.coupang.com/a/jxm2VMD0HA",
       "priceStatus": "가격추적중",
@@ -416,11 +419,15 @@
         {
           "date": "2026-12-24",
           "price": 9120
+        },
+        {
+          "date": "2026-12-25",
+          "price": 9990
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/rs_quotation_api/rjopfaly/a10c5de5e23a4cc09dedf281b69e5dfa.jpg",
       "lowestPrice": 8980,
-      "avgPrice": 9073
+      "avgPrice": 9303
     },
     {
       "id": "d11",
