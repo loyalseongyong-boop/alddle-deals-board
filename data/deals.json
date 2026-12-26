@@ -195,8 +195,8 @@
       "category": "주방·세탁",
       "brand": "스카치브라이트",
       "originalPrice": 12800,
-      "price": 7300,
-      "unitPrice": "1개당 730원",
+      "price": 7200,
+      "unitPrice": "1개당 720원",
       "unitNote": "10개입 · 로켓배송",
       "memo": "한 달에 하나씩 바꿔도 1년 가까이 써요. 냄새 나면 바로 교체하세요.",
       "tags": [
@@ -214,11 +214,15 @@
         {
           "date": "2026-12-17",
           "price": 7300
+        },
+        {
+          "date": "2026-12-27",
+          "price": 7200
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/bcccb422-dfae-4979-932a-a0fc5774cfd81281137301505644411.png",
-      "lowestPrice": 7300,
-      "avgPrice": 7300
+      "lowestPrice": 7200,
+      "avgPrice": 7250
     },
     {
       "id": "d05",
