@@ -2,7 +2,7 @@
   "meta": {
     "title": "알뜰딜 보드",
     "subtitle": "우리동네 알뜰살림 × 할인·핫딜 큐레이션",
-    "updatedAt": "2026-12-27",
+    "updatedAt": "2026-12-28",
     "dataStatus": "쿠팡파트너스·네이버 쇼핑 커넥트 실링크 반영 (2026-12-18 기준)",
     "suggestUrl": "https://cafe.daangn.com/yongdon-doeneun/posts/dE3rp1JA",
     "cafeName": "우리동네 알뜰살림",
@@ -125,8 +125,8 @@
       "category": "생필품",
       "brand": "리큐",
       "originalPrice": 44600,
-      "price": 17440,
-      "unitPrice": "100ml당 249원",
+      "price": 18500,
+      "unitPrice": "100ml당 264원",
       "unitNote": "7L · 로켓배송",
       "memo": "한 번에 7L라 리필 살 일이 없어요. 세탁량 많은 집 단가 방어용으로 좋아요.",
       "tags": [
@@ -152,11 +152,15 @@
         {
           "date": "2026-12-25",
           "price": 17440
+        },
+        {
+          "date": "2026-12-28",
+          "price": 18500
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/67629627517453-4d273704-ac19-4c24-af7d-2ce397e0e980.jpg",
       "lowestPrice": 16060,
-      "avgPrice": 16980
+      "avgPrice": 17360
     },
     {
       "id": "d03",
@@ -195,8 +199,8 @@
       "category": "주방·세탁",
       "brand": "스카치브라이트",
       "originalPrice": 12800,
-      "price": 7200,
-      "unitPrice": "1개당 720원",
+      "price": 7300,
+      "unitPrice": "1개당 730원",
       "unitNote": "10개입 · 로켓배송",
       "memo": "한 달에 하나씩 바꿔도 1년 가까이 써요. 냄새 나면 바로 교체하세요.",
       "tags": [
@@ -218,11 +222,15 @@
         {
           "date": "2026-12-27",
           "price": 7200
+        },
+        {
+          "date": "2026-12-28",
+          "price": 7300
         }
       ],
       "image": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/bcccb422-dfae-4979-932a-a0fc5774cfd81281137301505644411.png",
       "lowestPrice": 7200,
-      "avgPrice": 7250
+      "avgPrice": 7267
     },
     {
       "id": "d05",
@@ -548,8 +556,8 @@
       "category": "식품·간식",
       "brand": "홀리닭",
       "originalPrice": 42000,
-      "price": 30150,
-      "unitPrice": "100g당 1,370원",
+      "price": 32000,
+      "unitPrice": "100g당 1,455원",
       "unitNote": "110g×20팩 · 실온보관 · 네이버 내일배송",
       "memo": "조리 없이 바로 먹는 실온 닭가슴살이에요. 마일드·훈제·데리야끼·핫스파이시·커리 5종 중 골라 20개 구성, 평점 4.79(리뷰 13,749건)예요.",
       "couponPrice": 28550,
@@ -575,11 +583,15 @@
         {
           "date": "2026-12-27",
           "price": 30150
+        },
+        {
+          "date": "2026-12-28",
+          "price": 32000
         }
       ],
       "image": "https://shop-phinf.pstatic.net/20251027_40/1761546999941RooCL_JPEG/20988619145004672_341811188.jpg?type=o1000_webp",
       "lowestPrice": 30150,
-      "avgPrice": 30150
+      "avgPrice": 30767
     }
   ]
 }
